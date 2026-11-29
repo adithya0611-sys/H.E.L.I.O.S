@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H.E.L.I.O.S. // Command Interface</title>
+<style>
+:root{--cyan:#40e7f5;--muted:#5c9bab;--line:#12536b;--bg:#020a14;--gold:#f8c45c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 45%,#09283b 0%,#030e1d 49%,#01050d 100%);color:#b5edf5;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}body:before{content:"";position:fixed;inset:0;background:linear-gradient(#0d668311 1px,transparent 1px),linear-gradient(90deg,#0d668311 1px,transparent 1px);background-size:38px 38px;pointer-events:none}body:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#0006 4px);opacity:.15;pointer-events:none}.shell{position:relative;max-width:1600px;margin:auto;padding:14px 20px 22px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1b7180;border-bottom:1px solid #0e4255;position:relative}.top:before,.top:after{content:"";position:absolute;top:-2px;width:55px;height:3px;background:var(--cyan);box-shadow:0 0 13px var(--cyan)}.top:before{left:0}.top:after{right:0}.brand{text-align:center;flex:1}.brand h1{font-size:25px;letter-spacing:18px;font-weight:300;margin:0;color:#5de8f3;text-shadow:0 0 18px #23d8e9aa}.brand small{font-size:9px;letter-spacing:4px;color:#518c9a}.top-meta{min-width:180px;font-size:10px;letter-spacing:2px;color:#5bafbd}.top-meta.right{text-align:right}.green{color:#72ffcc}.dashboard{display:grid;grid-template-columns:minmax(220px,270px) minmax(330px,1fr) minmax(270px,330px);gap:18px;margin-top:18px;min-height:610px}.side{display:flex;flex-direction:column;gap:13px;min-width:0}.panel{background:linear-gradient(145deg,#071b2bdc,#030f1eea);border:1px solid #12637a;box-shadow:inset 0 0 22px #00b9ee08,0 0 15px #00ccff09;position:relative;padding:12px 13px;min-width:0}.panel:before,.panel:after{content:"";position:absolute;width:20px;height:2px;background:#46e9f4;box-shadow:0 0 8px #35e8f8}.panel:before{top:-1px;left:-1px}.panel:after{bottom:-1px;right:-1px}.panel h2{margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid #1b6074;font-size:11px;font-weight:500;letter-spacing:3px;color:#74ecf3}.metric{display:grid;grid-template-columns:38px 1fr 38px;gap:9px;align-items:center;font-size:10px;letter-spacing:1px;margin:9px 0;color:#7da8b9}.track{height:8px;background:#10354b;border-radius:2px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#22b3d4,#f7c45a);box-shadow:0 0 12px #f4c35977}.clock{font-size:29px;letter-spacing:4px;color:#4fe8ee;text-shadow:0 0 12px #20d9ef66;margin-top:14px}.date{font-size:9px;letter-spacing:2px;color:#638da4}.subtle{color:#658b9d;font-size:11px}.small-data{color:#50c6d4;letter-spacing:1px}.mini-line{border-bottom:1px solid #15455b;padding:7px 0;font-size:11px}.mini-line:last-child{border:0}.activity{flex:1;min-height:125px}.core-zone{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.core-zone:before{content:"";position:absolute;inset:10%;background:radial-gradient(circle,#16b4d315,transparent 60%);pointer-events:none}.core{width:min(100%,600px);aspect-ratio:1;position:relative;display:grid;place-items:center}.core svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #08c9e244)}.rotor{transform-origin:300px 300px;animation:spin 40s linear infinite}.rotor.reverse{animation-direction:reverse;animation-duration:30s}.rotor.fast{animation-duration:16s}.breath{animation:breathe 3s ease-in-out infinite alternate}.core-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.core-title strong{font-size:clamp(22px,3vw,42px);font-weight:300;letter-spacing:8px;color:#c8fbff;text-shadow:0 0 20px #1df4ff,0 0 40px #1df4ff55}.core-title small{font-size:9px;letter-spacing:4px;color:#4ce5f0;margin-top:9px}.core-caption{letter-spacing:5px;color:#4dc7d6;font-size:11px;margin-top:-20px}.orbit-label{position:absolute;font-size:9px;letter-spacing:2px;color:#3b9eae}.orbit-label.a{left:2%;top:22%}.orbit-label.b{right:2%;bottom:24%}.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:35px;margin-top:8px}.wave i{display:block;width:3px;height:10px;background:#3cdaec;box-shadow:0 0 8px #32e2f4;animation:wave 1.2s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.25s}.wave i:nth-child(4n){animation-delay:.55s}.wave i:nth-child(5n){animation-delay:.8s}.transcript{flex:1;min-height:310px;display:flex;flex-direction:column}.messages{overflow:auto;flex:1;max-height:390px;min-height:160px;scrollbar-color:#19768c transparent;padding-right:5px}.msg{margin:9px 0 13px;border-left:2px solid #197d96;padding:6px 9px;background:#0a2a3b66;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.msg.user{border-color:#e8bd63;background:#3c2c1540}.msg b{display:block;font-size:9px;letter-spacing:2px;color:#53ddea;margin-bottom:4px}.msg.user b{color:#f5c96d}.terminal{min-height:150px;display:flex;flex-direction:column}.terminal-log{font-size:10px;line-height:1.8;color:#83b8c2;overflow:auto;max-height:145px}.terminal-log div:before{content:'› ';color:#e8c36d}.controls{margin-top:15px;display:flex;gap:8px;width:100%;max-width:1050px;align-items:stretch}.controls input{flex:1;min-width:0;padding:14px 16px;background:#041827;border:1px solid #1c748b;color:#d7faff;outline:none;font:12px ui-monospace,Menlo,monospace;letter-spacing:.4px}.controls input:focus{border-color:#59e9f3;box-shadow:0 0 10px #2ae7f522}.controls button{border:1px solid #2baac1;background:#0b3446;color:#89f6ff;letter-spacing:2px;font:11px ui-monospace,Menlo,monospace;padding:0 16px;cursor:pointer;min-height:44px}.controls button:hover{background:#155269}.controls button:disabled{opacity:.5;cursor:wait}.controls button.listening{color:#ffc779;border-color:#ffc779;box-shadow:0 0 15px #ffc77944}.footer{margin-top:13px;display:flex;justify-content:space-between;gap:10px;color:#4c8292;font-size:9px;letter-spacing:2px}.offline{color:#f5c36e}@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{to{opacity:.55;filter:brightness(1.5)}}@keyframes wave{to{height:30px;opacity:.55}}@media(max-width:1100px){.dashboard{grid-template-columns:220px minmax(260px,1fr) 270px;gap:10px}.shell{padding:12px}.brand h1{letter-spacing:10px}}@media(max-width:820px){.dashboard{grid-template-columns:1fr 1fr}.core-zone{grid-column:1/-1;grid-row:1}.side{min-width:0}.brand h1{font-size:20px;letter-spacing:6px}.top-meta{min-width:75px;font-size:8px}.core{max-width:540px}.core-caption{margin-top:-10px}}@media(max-width:560px){.dashboard{display:flex;flex-direction:column}.core-zone{order:0}.side{order:1}.side.right{order:2}.top-meta{display:none}.brand h1{letter-spacing:7px}.core-title strong{font-size:25px}.core-caption{font-size:9px;letter-spacing:2px}.footer{flex-wrap:wrap}.controls button{padding:0 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="top-meta">HELIOS SYSTEMS<br><span class="green">● LOCAL INTERFACE</span></div><div class="brand"><h1>H.E.L.I.O.S.</h1><small>LOCAL AI ASSISTANT</small></div><div class="top-meta right">LOCAL CONNECTION<br><span id="status" class="green">● SYSTEM READY</span></div></header>
+<div class="dashboard">
+<aside class="side left">
+<section class="panel"><h2>SYSTEM // MONITOR</h2><div class="metric"><span>CPU</span><div class="track"><div class="fill" style="width:64%"></div></div><span>DEMO</span></div><div class="metric"><span>MEM</span><div class="track"><div class="fill" style="width:47%"></div></div><span>DEMO</span></div><div class="metric"><span>PWR</span><div class="track"><div class="fill" style="width:83%"></div></div><span>DEMO</span></div><div class="clock" id="clock">--:--:--</div><div class="date" id="date">INITIALIZING TIME</div></section>
+<section class="panel"><h2>INBOX // STATUS</h2><div class="small-data">NOT CONNECTED</div><p class="subtle">Email integration can be added later. No messages are being accessed.</p></section>
+<section class="panel"><h2>LOCAL // MODEL</h2><div class="mini-line">ENGINE <span class="small-data">OLLAMA</span></div><div class="mini-line">MODEL <span class="small-data">QWEN 3.5 · 4B</span></div><div class="mini-line">CHAT <span class="small-data">/chat</span></div><div class="mini-line">STORAGE <span class="small-data">HELIOS USB</span></div></section>
+<section class="panel activity"><h2>MISSION // QUEUE</h2><div class="subtle">01 &nbsp; HUD interface upgrade</div><div class="subtle">02 &nbsp; Local voice pipeline</div><div class="subtle">03 &nbsp; Persistent memory</div><div class="subtle">04 &nbsp; Tools and integrations</div></section>
+</aside>
+<section class="core-zone" aria-label="Animated HELIOS holographic core"><span class="orbit-label a">SYS // 01</span><span class="orbit-label b">CORE ACTIVE</span><div class="core"><svg viewBox="0 0 600 600" role="img" aria-label="Multi-layer holographic reactor">
+<defs><radialGradient id="glow"><stop stop-color="#b7ffff" stop-opacity=".55"/><stop offset=".3" stop-color="#18d8ee" stop-opacity=".22"/><stop offset="1" stop-color="#01a7cb" stop-opacity="0"/></radialGradient><filter id="bloom"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<circle cx="300" cy="300" r="235" fill="url(#glow)" opacity=".6"/><g fill="none" stroke="#2dd7e9"><circle cx="300" cy="300" r="268" stroke-opacity=".08"/><circle cx="300" cy="300" r="248" stroke-opacity=".12"/><circle cx="300" cy="300" r="224" stroke-opacity=".22"/><circle cx="300" cy="300" r="198" stroke-opacity=".3"/><circle cx="300" cy="300" r="169" stroke-opacity=".25"/><circle cx="300" cy="300" r="145" stroke-opacity=".3"/><circle cx="300" cy="300" r="119" stroke-opacity=".2"/></g>
+<g class="rotor" id="ticks"></g><g class="rotor reverse" id="blocks"></g><g class="rotor fast" fill="none" stroke="#44ecf4" stroke-width="3" stroke-linecap="round"><circle cx="300" cy="300" r="218" stroke-dasharray="95 34 8 92 22 81 60 96" opacity=".9"/><circle cx="300" cy="300" r="172" stroke-width="2" stroke-dasharray="7 20 65 90" opacity=".7"/></g>
+<g class="rotor reverse" fill="none" stroke="#efbd62" stroke-width="3"><circle cx="300" cy="300" r="230" stroke-dasharray="145 1300" transform="rotate(-45 300 300)"/></g><g class="rotor" fill="none" stroke="#4de6f2" stroke-width="1"><polygon points="300,172 411,235 411,365 300,428 189,365 189,235" opacity=".45"/><polygon points="300,190 410,300 300,410 190,300" opacity=".3"/><path d="M300 185L350 410L190 260L420 300L225 385Z" opacity=".5"/></g>
+<g class="breath"><circle cx="300" cy="300" r="94" fill="url(#glow)"/><circle cx="300" cy="300" r="67" fill="none" stroke="#5ae7f4" opacity=".35"/><circle cx="300" cy="300" r="48" fill="#25b8d4" opacity=".18"/><circle cx="300" cy="300" r="24" fill="#a6ffff" opacity=".4" filter="url(#bloom)"/><circle cx="300" cy="300" r="17" fill="#c9ffff"/></g>
+<g stroke="#1ccbe1" stroke-width="1" opacity=".4"><path d="M300 10v35M300 555v35M10 300h35M555 300h35"/><path d="M75 75l25 25M500 500l25 25M75 525l25-25M500 100l25-25"/></g>
+</svg><div class="core-title"><strong>H.E.L.I.O.S.</strong><small>INTELLIGENCE ONLINE</small></div></div><div class="core-caption">● &nbsp; HOLOGRAPHIC CORE ACTIVE &nbsp; ●</div><div class="wave" id="wave"></div></section>
+<aside class="side right"><section class="panel transcript"><h2>TRANSCRIPT // LIVE</h2><div class="messages" id="messages" aria-live="polite"></div></section><section class="panel terminal"><h2>HELIOS://ACTIVITY</h2><div class="terminal-log" id="log"><div>Interface initialized</div><div>Awaiting command</div></div></section><section class="panel"><h2>VOICE // INPUT</h2><div class="subtle" id="voice-info">Browser microphone support is being checked.</div></section></aside>
+</div>
+<form class="controls" id="form"><input id="input" type="text" autocomplete="off" placeholder="ENTER A COMMAND FOR H.E.L.I.O.S. ..." aria-label="Message to HELIOS"><button id="mic" type="button" title="Use microphone">MIC</button><button id="send" type="submit">TRANSMIT</button></form>
+<footer class="footer"><span>H.E.L.I.O.S. // LOCAL COMMAND INTERFACE</span><span>INBOX AND METRICS: DEMONSTRATION ONLY</span><span id="connection">OLLAMA BACKEND // READY TO TEST</span></footer>
+</div>
+<script>
+'use strict';
+const history=[];
+const $=id=>document.getElementById(id);
+const messages=$('messages'),form=$('form'),input=$('input'),send=$('send'),status=$('status'),log=$('log');
+function addMessage(role,content){const box=document.createElement('div');box.className='msg '+role;const label=document.createElement('b');label.textContent=role==='user'?'YOU // COMMAND':'H.E.L.I.O.S. // RESPONSE';const body=document.createElement('div');body.textContent=String(content);box.append(label,body);messages.appendChild(box);messages.scrollTop=messages.scrollHeight;}
+function activity(text){const line=document.createElement('div');line.textContent=new Date().toLocaleTimeString()+' '+text;log.appendChild(line);log.scrollTop=log.scrollHeight;while(log.children.length>30)log.firstChild.remove();}
+function clock(){const now=new Date();$('clock').textContent=now.toLocaleTimeString('en-GB',{hour12:false});$('date').textContent=now.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();}clock();setInterval(clock,1000);
+const NS='http://www.w3.org/2000/svg';function svgEl(name,attrs,parent){const el=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent.appendChild(el);return el;}
+const ticks=$('ticks'),blocks=$('blocks');for(let i=0;i<144;i++){const angle=i*2.5;const major=i%6===0;svgEl('line',{x1:300,y1:major?64:76,x2:300,y2:major?86:85,stroke:major?'#48e8f1':'#208ba3','stroke-width':major?2.8:1.4,opacity:major?.9:.55,transform:`rotate(${angle} 300 300)`},ticks);}for(let i=0;i<60;i++){if(i%9===0)continue;svgEl('rect',{x:294,y:93,width:12,height:i%4===0?21:12,rx:1,fill:i%4===0?'#4ce5ee':'#168eac',opacity:i%3===0?.95:.65,transform:`rotate(${i*6} 300 300)`},blocks);}const wave=$('wave');for(let i=0;i<39;i++)wave.appendChild(document.createElement('i'));
+addMessage('assistant','Good day. H.E.L.I.O.S. interface online. How may I assist you?');
+form.addEventListener('submit',async e=>{e.preventDefault();const question=input.value.trim();if(!question||send.disabled)return;history.push({role:'user',content:question});addMessage('user',question);input.value='';send.disabled=true;status.textContent='● PROCESSING';activity('Command received');try{const response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed');if(typeof data.answer!=='string')throw Error('Invalid server response');history.push({role:'assistant',content:data.answer});addMessage('assistant',data.answer);status.textContent='● SYSTEM READY';$('connection').textContent='OLLAMA BACKEND // CONNECTED';activity('Response complete');}catch(error){history.pop();addMessage('assistant','Connection error: '+error.message+' — Open this interface through the local HELIOS Python server, not as a file.');status.textContent='● CONNECTION ERROR';$('connection').textContent='BACKEND // CONNECTION ERROR';activity('Connection error');}finally{send.disabled=false;input.focus();}});
+
+const mic = $('mic');
+let audioCtx, stream, source, processor, mute;
+let chunks = [];
+let recording = false;
+
+let conversation = false;
+let conversationTimer = null;
+let heardSpeech = false;
+let cancelRecording = false;
+let recordingSession = 0;
+
+const conversationButton = document.createElement('button');
+conversationButton.type = 'button';
+conversationButton.textContent = 'CONVERSATION: OFF';
+mic.before(conversationButton);
+
+async function resumeConversation() {
+    clearTimeout(conversationTimer);
+    if (!conversation) return;
+
+    try {
+        const response = await fetch('/speaking', {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) throw Error('Voice status unavailable');
+
+        const data = await response.json();
+
+        if (!conversation) return;
+
+        if (data.speaking || send.disabled || mic.disabled) {
+            conversationTimer = setTimeout(resumeConversation, 300);
+            return;
+        }
+
+        if (!recording) mic.click();
+
+    } catch (error) {
+        conversationTimer = setTimeout(resumeConversation, 1000);
+    }
+}
+
+function stopConversation() {
+    conversation = false;
+    recordingSession++;
+    cancelRecording = true;
+    clearTimeout(conversationTimer);
+
+    conversationButton.textContent = 'CONVERSATION: OFF';
+
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (recording && !mic.disabled) mic.click();
+
+    $('voice-info').textContent = 'CONVERSATION // OFF';
+    activity('Conversation mode disabled');
+}
+
+conversationButton.addEventListener('click', () => {
+    if (conversation) {
+        stopConversation();
+        return;
+    }
+
+    conversation = true;
+    cancelRecording = false;
+
+    conversationButton.textContent = 'CONVERSATION: ON';
+    activity('Continuous conversation enabled');
+    resumeConversation();
+});
+
+form.addEventListener('submit', () => {
+    if (recording) {
+        cancelRecording = true;
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (!mic.disabled) mic.click();
+    }
+}, true);
+
+
+$('voice-info').textContent =
+    'WHISPER // LOCAL OFFLINE RECOGNITION READY';
+
+function makeWav(samples, rate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const write = (offset, text) => {
+        for (let i = 0; i < text.length; i++)
+            view.setUint8(offset + i, text.charCodeAt(i));
+    };
+    write(0, 'RIFF');
+    view.setUint32(4, 36 + samples.length * 2, true);
+    write(8, 'WAVE');
+    write(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    write(36, 'data');
+    view.setUint32(40, samples.length * 2, true);
+    samples.forEach((sample, i) => {
+        const x = Math.max(-1, Math.min(1, sample));
+        view.setInt16(44 + i * 2,
+            x < 0 ? x * 32768 : x * 32767, true);
+    });
+    return buffer;
+}
+
+mic.addEventListener('click', async () => {
+    mic.disabled = true;
+    try {
+        if (!recording) {
+            const session = ++recordingSession;
+            cancelRecording = false;
+            heardSpeech = false;
+            stream = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+            audioCtx = new AudioContext({sampleRate: 16000});
+            await audioCtx.resume();
+
+            if (session !== recordingSession || cancelRecording) {
+                stream.getTracks().forEach(t => t.stop());
+                await audioCtx.close();
+                return;
+            }
+            source = audioCtx.createMediaStreamSource(stream);
+            processor = audioCtx.createScriptProcessor(4096, 1, 1);
+            mute = audioCtx.createGain();
+            mute.gain.value = 0;
+            chunks = [];
+            let speechDetected = false;
+            let speechDuration = 0;
+            let silenceDuration = 0;
+            let recordingDuration = 0;
+            let autoStopping = false;
+
+            processor.onaudioprocess = e => {
+                if (!recording || autoStopping) return;
+
+                const samples = e.inputBuffer.getChannelData(0);
+                chunks.push(new Float32Array(samples));
+
+                let energy = 0;
+                for (let i = 0; i < samples.length; i++) {
+                    energy += samples[i] * samples[i];
+                }
+
+                const rms = Math.sqrt(energy / samples.length);
+                const duration = samples.length / audioCtx.sampleRate;
+
+                recordingDuration += duration;
+
+                if (rms > 0.015) {
+                    speechDuration += duration;
+                    silenceDuration = 0;
+
+                    if (speechDuration >= 0.25) {
+                        speechDetected = true;
+                        heardSpeech = true;
+                        $('voice-info').textContent =
+                            'LISTENING // SPEECH DETECTED';
+                    }
+                } else {
+                    if (speechDetected) {
+                        silenceDuration += duration;
+                        $('voice-info').textContent =
+                            'LISTENING // DETECTING SILENCE';
+                    } else {
+                        speechDuration = 0;
+                    }
+                }
+
+                const finished =
+                    speechDetected && silenceDuration >= 1.2;
+
+                if ((finished || recordingDuration >= 30)
+                    && !mic.disabled) {
+
+                    autoStopping = true;
+
+                    setTimeout(() => {
+                        if (recording && !mic.disabled) {
+                            mic.click();
+                        }
+                    }, 0);
+                }
+            };
+            source.connect(processor);
+            processor.connect(mute);
+            mute.connect(audioCtx.destination);
+            recording = true;
+            mic.classList.add('listening');
+            mic.textContent = 'STOP';
+            $('voice-info').textContent = 'LISTENING...';
+            activity('Offline microphone activated');
+        } else {
+            recording = false;
+            const rate = audioCtx.sampleRate;
+            processor.disconnect();
+            source.disconnect();
+            stream.getTracks().forEach(t => t.stop());
+            await audioCtx.close();
+
+            mic.classList.remove('listening');
+            mic.textContent = 'PROCESSING';
+            $('voice-info').textContent = 'WHISPER // TRANSCRIBING';
+
+            const size = chunks.reduce((n, c) => n + c.length, 0);
+            const samples = new Float32Array(size);
+            let offset = 0;
+            for (const c of chunks) {
+                samples.set(c, offset);
+                offset += c.length;
+            }
+            chunks = [];
+
+            if (cancelRecording || (conversation && !heardSpeech)) {
+                return;
+            }
+
+            if (!size) return;
+
+            const session = recordingSession;
+
+            const response = await fetch('/transcribe', {
+                method: 'POST',
+                headers: {'Content-Type': 'audio/wav'},
+                body: makeWav(samples, rate)
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error);
+            if (cancelRecording || session !== recordingSession) return;
+
+            const spoken = (data.text || '').trim();
+
+            if (conversation &&
+                /^(helios[, ]+)?(?:go to sleep|stop listening|stop conversation)[.!? ]*$/i.test(spoken)) {
+                stopConversation();
+                return;
+            }
+
+            input.value = spoken;
+            if (input.value) {
+                activity('Automatically transmitting voice command');
+                document.getElementById('form').requestSubmit();
+            } else {
+                activity('No speech detected');
+            }
+            activity('Offline voice command transcribed');
+            mic.textContent = 'MIC';
+            $('voice-info').textContent =
+                'WHISPER // LOCAL OFFLINE RECOGNITION READY';
+        }
+    } catch (e) {
+        recording = false;
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (audioCtx && audioCtx.state !== 'closed')
+            await audioCtx.close();
+        chunks = [];
+        mic.classList.remove('listening');
+        mic.textContent = 'MIC';
+        $('voice-info').textContent = 'VOICE ERROR: ' + e.message;
+        activity('Microphone error: ' + e.message);
+    } finally {
+        mic.disabled = false;
+
+        if (!recording) {
+            mic.classList.remove('listening');
+            mic.textContent = 'MIC';
+        }
+
+        if (conversation) {
+            $('voice-info').textContent = 'CONVERSATION // WAITING';
+            conversationTimer = setTimeout(resumeConversation, 500);
+        }
+    }
+});
+
+</script>
+</body></html>
