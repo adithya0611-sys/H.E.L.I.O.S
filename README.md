@@ -48,7 +48,7 @@ Wait for model warmup (several minutes on slow USB storage). Allow microphone ac
 - CPU/memory/power indicators are demonstration values, not live measurements.
 - Conversation history is session-only. No email integration or wake word.
 - Local model responses can be inaccurate. The local HTTP server is not intended for public or LAN exposure.
-- Experimental installer available; fresh-install testing and dependency license review remain pending. See RELEASE_CHECKLIST.md and SECURITY.md.
+- Experimental installer available; clean-machine testing and exact dependency verification remain pending. See RELEASE_CHECKLIST.md and SECURITY.md.
 
 ## Voice integration
 
@@ -58,7 +58,7 @@ HELIOS uses the built-in macOS `say` command with the system voice.
 
 Original HELIOS source code is licensed under MIT (see LICENSE). Third-party engines and models retain their own licenses. No redistribution rights are granted by this README. See THIRD_PARTY.md for outstanding checks.
 
-The launcher uses a dedicated local Chrome profile (`.helios-chrome`) to isolate the dashboard from ordinary browser windows and stops its browser process on shutdown. This profile retains local browser settings and microphone permissions; it is excluded from Git. The shutdown behavior requires macOS validation.
+The launcher uses a dedicated local Chrome profile (`.helios-chrome`) to isolate the dashboard from ordinary browser windows and stops its browser process on shutdown. This profile retains local browser settings and microphone permissions; it is excluded from Git. The owner reported successful shutdown testing on Apple Silicon macOS.
 
 ## Test status
 

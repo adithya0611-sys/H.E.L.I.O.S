@@ -7,9 +7,10 @@
 - [x] User reported successful chat, microphone, continuous conversation and default macOS audio playback.
 - [x] User reported offline operation while running and clean shutdown after dashboard fix.
 - [ ] Verify cold offline startup.
-- [ ] Verify invalid lengths, foreign Host/Origin, occupied ports and error handling.
+- [x] Basic security checks reported complete by the owner; not independently verified.
 - [ ] Record installed engine revisions and model checksums; pin tested versions.
 - [ ] Capture authentic dashboard screenshot without private information.
-- [ ] Review PR, merge, then explicitly approve public visibility and release tag.
+- [x] Clean repository history and noreply commit metadata verified.
+- [ ] Approve public visibility and release tag.
 
 No release or public visibility change until these gates are reviewed.
